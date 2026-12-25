@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Mark Andrian A. Bejar — entry-level virtual assistant and computer-literate creative beginner.">
+  <title>Mark Andrian A. Bejar | Portfolio</title>
+  <style>
+    :root {
+      --ink: #17243a;
+      --muted: #66758b;
+      --blue: #2864dc;
+      --blue-dark: #1949ad;
+      --pale: #eef4ff;
+      --line: #e4eaf2;
+      --white: #ffffff;
+      --bg: #f7f9fc;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.12rem; }
+    .brand span { color: var(--blue); }
+    .navlinks { display: flex; gap: 25px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--blue); }
+    .hero { padding: 92px 0 76px; background: radial-gradient(circle at 82% 18%, #dce8ff 0, transparent 30%), linear-gradient(135deg,#fff 0%,#f3f7ff 100%); }
+    .hero-grid { display: grid; grid-template-columns: 1.4fr .8fr; align-items: center; gap: 50px; }
+    .eyebrow { color: var(--blue); text-transform: uppercase; font-size: .78rem; letter-spacing: .15em; font-weight: 800; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.08; letter-spacing: -.055em; margin: 14px 0 18px; }
+    h1 span { color: var(--blue); }
+    .lead { color: var(--muted); max-width: 620px; font-size: 1.1rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 10px; font-weight: 700; border: 1px solid var(--blue); }
+    .primary { background: var(--blue); color: white; box-shadow: 0 8px 20px #2864dc30; }
+    .primary:hover { background: var(--blue-dark); }
+    .secondary { color: var(--blue); background: white; }
+    .profile-card { background: white; border: 1px solid var(--line); border-radius: 24px; padding: 30px; box-shadow: 0 20px 55px #1b376b12; }
+    .avatar { width: 88px; height: 88px; border-radius: 22px; display: grid; place-items: center; color: white; font-size: 1.7rem; font-weight: 800; background: linear-gradient(145deg,#3478f6,#183f9f); margin-bottom: 22px; }
+    .profile-card h2 { margin: 0 0 4px; font-size: 1.25rem; }
+    .profile-card p { color: var(--muted); margin: 0; }
+    .status { display: inline-flex; gap: 8px; align-items: center; margin-top: 20px; background: #edf8f2; color: #26734b; padding: 7px 11px; border-radius: 99px; font-size: .82rem; font-weight: 700; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #2da66a; }
+    section { padding: 76px 0; }
+    .section-head { max-width: 650px; margin-bottom: 32px; }
+    .section-head h2 { font-size: clamp(1.8rem,4vw,2.5rem); letter-spacing: -.04em; margin: 8px 0; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about-grid, .cards, .skills { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .panel, .card, .skill { background: white; border: 1px solid var(--line); border-radius: 17px; padding: 24px; }
+    .panel p { color: var(--muted); margin: 0; }
+    .cards { grid-template-columns: repeat(3,1fr); }
+    .icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--pale); color: var(--blue); font-size: 1.2rem; margin-bottom: 15px; }
+    .card h3 { margin: 0 0 7px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .skills { grid-template-columns: repeat(2,1fr); }
+    .skill { padding: 17px 20px; display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+    .skill strong { font-size: .96rem; }
+    .tag { color: var(--blue); background: var(--pale); border-radius: 99px; padding: 4px 9px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+    .work-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .work { min-height: 190px; background: linear-gradient(145deg,#eaf1ff,#fff); border: 1px solid var(--line); border-radius: 17px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .work small { color: var(--blue); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+    .work h3 { margin: 12px 0 5px; }
+    .work p { color: var(--muted); font-size: .9rem; margin: 0; }
+    .note { color: var(--muted); font-size: .86rem; margin-top: 14px; }
+    .contact { background: #17243a; color: white; padding: 65px 0; }
+    .contact p { color: #c1ccdc; max-width: 620px; }
+    .contact .eyebrow { color: #9dbaff; }
+    .contact .btn { margin-top: 14px; }
+    footer { background: #121d2f; color: #9eabc0; padding: 22px 0; font-size: .85rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .navlinks { gap: 12px; font-size: .82rem; }
+      .hero { padding: 65px 0 55px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .profile-card { max-width: 440px; }
+      .cards, .work-grid { grid-template-columns: 1fr; }
+      .about-grid, .skills { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+    }
+    @media (max-width: 440px) {
+      .wrap { width: min(100% - 28px, 1080px); }
+      nav { align-items: flex-start; flex-direction: column; padding: 13px 0; gap: 8px; }
+      .navlinks { width: 100%; justify-content: space-between; }
+      .navlinks a { font-size: .78rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#home">MARK<span>.</span></a>
+        <div class="navlinks">
+          <a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Personal Portfolio</div>
+          <h1>Hello, I'm<br><span>Mark Andrian Bejar.</span></h1>
+          <p class="lead">An aspiring Virtual Assistant with computer skills, basic photo and video editing knowledge, and English communication skills. I’m ready to learn, improve, and support your team.</p>
+          <div class="actions">
+            <a class="btn primary" href="#contact">Get in touch</a>
+            <a class="btn secondary" href="#work">View my portfolio</a>
+          </div>
+        </div>
+        <aside class="profile-card">
+          <div class="avatar" aria-label="Initials MB">MB</div>
+          <h2>Mark Andrian A. Bejar</h2>
+          <p>Entry-Level Virtual Assistant</p>
+          <div class="status"><span class="dot"></span> Open to learning opportunities</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">About Me</div>
+          <h2>A dependable beginner, ready to grow.</h2>
+          <p>I believe in learning through experience, staying organized, and giving every task my best effort.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>I am a computer-literate and hardworking individual with skills in computer operations, basic computer hardware troubleshooting, document handling, and light photo and video editing. I can communicate in English and am comfortable learning new tools and software. I am responsible, adaptable, and committed to completing assigned tasks carefully and on time.</p>
+          </div>
+          <div class="panel">
+            <p><strong>My goal</strong><br>To gain practical experience, strengthen my digital skills, and provide reliable support to clients. I welcome feedback and use it as an opportunity to improve my work.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="education" style="background:#f0f4fa">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Education</div>
+          <h2>My educational background</h2>
+          <p>I am continuing to build my knowledge and skills through my college studies.</p>
+        </div>
+        <div class="panel">
+          <h3 style="margin:0 0 6px">College Student — 2nd Year</h3>
+          <p style="color:var(--muted);margin:0">Currently pursuing my college education.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" style="background:#f0f4fa">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Skills</div>
+          <h2>What I can bring to the team</h2>
+          <p>These are my current skills and areas I am continuing to develop.</p>
+        </div>
+        <div class="skills">
+          <div class="skill"><strong>Computer literacy</strong><span class="tag">Good foundation</span></div>
+          <div class="skill"><strong>Computer hardware troubleshooting</strong><span class="tag">Good</span></div>
+          <div class="skill"><strong>Photo editing</strong><span class="tag">Basic</span></div>
+          <div class="skill"><strong>Video editing</strong><span class="tag">Basic</span></div>
+          <div class="skill"><strong>English communication</strong><span class="tag">Conversational</span></div>
+          <div class="skill"><strong>Willingness to learn</strong><span class="tag">Strong</span></div>
+          <div class="skill"><strong>Time management</strong><span class="tag">Developing</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Services</div>
+          <h2>Ways I can help</h2>
+          <p>I am interested in entry-level tasks that match my current abilities and allow me to keep learning.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="icon">⌨</div><h3>Basic Computer Tasks</h3><p>Help with simple computer-based tasks, organizing files, and handling digital documents.</p></article>
+          <article class="card"><div class="icon">⚙</div><h3>Computer Hardware Troubleshooting</h3><p>Help identify and troubleshoot common computer hardware issues.</p></article>
+          <article class="card"><div class="icon">▧</div><h3>Light Photo Editing</h3><p>Basic image adjustments and simple edits for everyday digital content.</p></article>
+          <article class="card"><div class="icon">▶</div><h3>Light Video Editing</h3><p>Simple video trimming, arranging clips, and basic edits for short-form content.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" style="background:#f0f4fa">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Portfolio Projects</div>
+          <h2>Selected work</h2>
+          <p>This section is ready for examples of your work.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work"><div><small>Project 01</small><h3>Photo Editing Sample</h3><p>Add a before-and-after image or a sample design here.</p></div><span class="tag">Add your sample</span></article>
+          <article class="work"><div><small>Project 02</small><h3>Short Video Edit</h3><p>Add a link or screenshot of a short video you edited.</p></div><span class="tag">Add your sample</span></article>
+          <article class="work"><div><small>Project 03</small><h3>Document / Computer Task</h3><p>Add a sample document, spreadsheet, or organized file project.</p></div><span class="tag">Add your sample</span></article>
+        </div>
+        <p class="note">Tip: Replace these placeholders with real samples before sending your portfolio to employers. Do not present practice samples as paid client work.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <div class="eyebrow">Contact</div>
+        <h2 style="font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em;margin:8px 0">Let's work together.</h2>
+        <p>I’m interested in entry-level remote opportunities where I can contribute, learn, and grow. Feel free to contact me using the details below.</p>
+        <p><strong>Email:</strong> <a href="mailto:bejarmark1@gmail.com">bejarmark1@gmail.com</a><br><strong>Education:</strong> 2nd Year College<br><strong>Location:</strong> Philippines</p>
+        <a class="btn primary" href="mailto:bejarmark1@gmail.com">Email me</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><span>© 2026 Mark Andrian A. Bejar</span><span>Personal Portfolio</span></div>
+  </footer>
+</body>
+</html>
